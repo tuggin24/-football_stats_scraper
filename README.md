@@ -16,6 +16,27 @@ Extraer estadisticas como tarjetas, disparos, disparos al arco, goles, asistenci
 
 El scraper tiene tres modos:
 
+### Modo natural: reportes por consulta
+
+Genera reportes TXT a partir de una frase simple. Soporta pedidos de jugador por competicion/seleccion y ultimos partidos de equipos o selecciones.
+
+```powershell
+# Messi en la seleccion argentina
+.\.venv\Scripts\python.exe main.py --ask "datos de messi en la seleccion argentina" --output messi_argentina_report.txt
+
+# Messi en MLS
+.\.venv\Scripts\python.exe main.py --ask "dame los datos de messi en MLS" --output messi_mls_report.txt
+
+# Haaland en Premier League
+.\.venv\Scripts\python.exe main.py --ask "estadisticas de haaland en premier league" --output haaland_premier_report.txt
+
+# Ultimos partidos de una seleccion
+.\.venv\Scripts\python.exe main.py --ask "ultimos 10 partidos de la seleccion de portugal" --output portugal_last_10.txt
+
+# Ultimos partidos de un club
+.\.venv\Scripts\python.exe main.py --ask "ultimos 5 partidos de barcelona" --output barcelona_last_5.txt
+```
+
 ### Modo 1: Perfil detallado de jugador por URL
 
 Extrae hasta 24 metricas por competicion usando el endpoint `/web/athletes/` de 365scores. Es el modo mas completo para jugadores individuales.
@@ -33,6 +54,9 @@ Extrae hasta 24 metricas por competicion usando el endpoint `/web/athletes/` de 
 
 # Sin competitionId: devuelve todas las competiciones del jugador
 .\.venv\Scripts\python.exe main.py --player-url "https://www.365scores.com/es/football/player/christian-eriksen-1661"
+
+# Reporte completo en TXT con promedios por partido y por 90 minutos
+.\.venv\Scripts\python.exe main.py --players "Lionel Messi" --competition-id 104 --report-format txt --output messi_report.txt
 ```
 
 **Como encontrar la URL de un jugador:**
@@ -138,10 +162,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ```text
 --player-url URL [URL ...]    URL(s) de perfil de jugador en 365scores
+--ask TEXTO                   Consulta natural para reporte TXT de jugador
 --competition-id N            ID de competicion para --players
 --players NOMBRE [NOMBRE ...] Nombres de jugadores (modo ranking o con --competition-id)
 --teams EQUIPO [EQUIPO ...]   Nombres de equipos (modo ranking)
---output ARCHIVO.json         Nombre del archivo de salida en data/processed/
+--output ARCHIVO              Nombre del archivo de salida en data/processed/
+--report-format json|txt      Formato de salida; txt funciona en modo jugador detallado
 --no-playwright               Deshabilitar Playwright, solo requests/tablas/JSON embebido
 --url URL                     URL generica para el flujo HTML basico
 ```
